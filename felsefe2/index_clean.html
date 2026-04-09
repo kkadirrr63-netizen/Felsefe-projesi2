@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felsefe Portal</title>
+    <link rel="stylesheet" href="styles_clean.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-logo">
+                <i class="fas fa-brain"></i>
+                <span>Felsefe Portal</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#anasayfa" class="nav-link">Ana Sayfa</a></li>
+                <li><a href="#sinif9" class="nav-link">9. Sınıf</a></li>
+                <li><a href="#sinif10" class="nav-link">10. Sınıf</a></li>
+                <li><a href="#sinif11" class="nav-link">11. Sınıf</a></li>
+                <li><a href="#sinif12" class="nav-link">12. Sınıf</a></li>
+                <li><a href="#filozoflar" class="nav-link">Filozoflar</a></li>
+                <li><a href="#quiz" class="nav-link">Quiz</a></li>
+                <li><a href="#iletisim" class="nav-link">İletişim</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="anasayfa" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Felsefe Portalı</h1>
+                <p class="hero-subtitle">9, 10, 11 ve 12. Sınıf Müfredatına Uygun Felsefe Kaynakları</p>
+                <div class="hero-buttons">
+                    <a href="#sinif10" class="btn btn-primary">10. Sınıf</a>
+                    <a href="#sinif11" class="btn btn-secondary">11. Sınıf</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Sınıf Section -->
+    <section id="sinif9" class="class-section">
+        <div class="container">
+            <h2 class="section-title">9. Sınıf Felsefe Konuları</h2>
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-question-circle"></i>
+                        <h3>Felsefeye Giriş</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Felsefenin Tanımı</li>
+                        <li>Felsefenin Konusu</li>
+                        <li>Felsefenin Amacı</li>
+                        <li>Felsefenin Önemi</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Felsefeye Giriş')">Detaylar</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-search-plus"></i>
+                        <h3>Bilgi ve Doğruluk</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Bilgi Kavramı</li>
+                        <li>Doğruluk Kriterleri</li>
+                        <li>İnanç ve Bilgi</li>
+                        <li>Şüphecilik</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Bilgi ve Doğruluk')">Detaylar</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-users"></i>
+                        <h3>İnsan ve Toplum</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>İnsan Doğası</li>
+                        <li>Birey ve Toplum</li>
+                        <li>Kültür ve Medeniyet</li>
+                        <li>Toplumsal Değerler</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('İnsan ve Toplum')">Detaylar</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Ahlak ve Değerler</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Ahlak Kavramı</li>
+                        <li>Değerler Hiyerarşisi</li>
+                        <li>İyi ve Kötü</li>
+                        <li>Ahlaki Kararlar</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Ahlak ve Değerler')">Detaylar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Sınıf Section -->
+    <section id="sinif10" class="class-section">
+        <div class="container">
+            <h2 class="section-title">10. Sınıf Felsefe Konuları</h2>
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Felsefeye Giriş</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Felsefenin Tanımı ve Konusu</li>
+                        <li>Felsefenin Bilimlerle İlişkisi</li>
+                        <li>Felsefe Dalları</li>
+                        <li>Felsefenin Temel Soruları</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Felsefeye Giriş')">Detaylar</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-search"></i>
+                        <h3>Bilgi Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Bilgi Kavramı</li>
+                        <li>Bilginin Kaynakları</li>
+                        <li>Bilginin Sınırları</li>
+                        <li>Doğruluk ve Kesinlik</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Bilgi Felsefesi')">Detaylar</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-user"></i>
+                        <h3>Varlık Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Varlık Kavramı</li>
+                        <li>Maddi ve Manevi Varlıklar</li>
+                        <li>Madde ve Form</li>
+                        <li>Nedensellik İlkeleri</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Varlık Felsefesi')">Detaylar</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-comments"></i>
+                        <h3>Mantık</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Mantığın Tanımı ve Önemi</li>
+                        <li>Kavramlar ve Yargılar</li>
+                        <li>Kıyaslar</li>
+                        <li>Doğru ve Yanlış Akıl Yürütme</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Mantık')">Detaylar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. Sınıf Section -->
+    <section id="sinif11" class="class-section">
+        <div class="container">
+            <h2 class="section-title">11. Sınıf Felsefe Konuları</h2>
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-heart"></i>
+                        <h3>Ahlak Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Ahlak ve Etik Kavramları</li>
+                        <li>İyi ve Kötü</li>
+                        <li>Ahlaki Sorumluluk</li>
+                        <li>Virtü Etikleri</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Ahlak Felsefesi')">Detaylar</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Siyaset Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Devlet ve Egemenlik</li>
+                        <li>Adalet ve Hukuk</li>
+                        <li>Demokrasi</li>
+                        <li>Hak ve Özgürlükler</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Siyaset Felsefesi')">Detaylar</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-palette"></i>
+                        <h3>Estetik</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Sanat ve Güzellik</li>
+                        <li>Estetik Yargı</li>
+                        <li>Sanat Türleri</li>
+                        <li>Sanat ve Toplum</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Estetik')">Detaylar</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-pray"></i>
+                        <h3>Din Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Din ve Felsefe İlişkisi</li>
+                        <li>Tanrı Kanıtları</li>
+                        <li>İnanç ve Akıl</li>
+                        <li>Dini Deneyim</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Din Felsefesi')">Detaylar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Sınıf Section -->
+    <section id="sinif12" class="class-section">
+        <div class="container">
+            <h2 class="section-title">12. Sınıf Felsefe Konuları</h2>
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>Felsefe Tarihi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Felsefenin Doğuşu</li>
+                        <li>Antik Dönem Felsefesi</li>
+                        <li>Orta Çağ Felsefesi</li>
+                        <li>Modern ve Çağdaş Felsefe</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Felsefe Tarihi')">Detaylar</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-globe"></i>
+                        <h3>Bilim Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Bilimin Doğası</li>
+                        <li>Bilimsel Yöntem</li>
+                        <li>Bilim Felsefesi Problemleri</li>
+                        <li>Teknoloji ve Etik</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Bilim Felsefesi')">Detaylar</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-comments"></i>
+                        <h3>Dil Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Dilin Doğası</li>
+                        <li>Anlam ve Gösterim</li>
+                        <li>Dil ve Düşünce</li>
+                        <li>İletişim Felsefesi</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showModal('Dil Felsefesi')">Detaylar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filozoflar Section -->
+    <section id="filozoflar" class="philosophers-section">
+        <div class="container">
+            <h2 class="section-title">Önemli Filozoflar</h2>
+            <div class="philosophers-grid">
+                <div class="philosopher-card">
+                    <div class="philosopher-header">
+                        <i class="fas fa-user"></i>
+                        <h3>Sokrates</h3>
+                    </div>
+                    <p>M.Ö 470-399</p>
+                    <p>"Bilgiyorum ki hiç bilmiyorum"</p>
+                    <p>Sokratik yöntem</p>
+                </div>
+
+                <div class="philosopher-card">
+                    <div class="philosopher-header">
+                        <i class="fas fa-user"></i>
+                        <h3>Platon</h3>
+                    </div>
+                    <p>M.Ö 427-347</p>
+                    <p>İdealar teorisi</p>
+                    <p>İdeal devlet</p>
+                </div>
+
+                <div class="philosopher-card">
+                    <div class="philosopher-header">
+                        <i class="fas fa-user"></i>
+                        <h3>Aristoteles</h3>
+                    </div>
+                    <p>M.Ö 384-322</p>
+                    <p>Mantık ve etik</p>
+                    <p>Metafizik</p>
+                </div>
+
+                <div class="philosopher-card">
+                    <div class="philosopher-header">
+                        <i class="fas fa-user"></i>
+                        <h3>Descartes</h3>
+                    </div>
+                    <p>1596-1650</p>
+                    <p>"Düşünüyorum, öyleyse varım"</p>
+                    <p>Koşuculuk</p>
+                </div>
+
+                <div class="philosopher-card">
+                    <div class="philosopher-header">
+                        <i class="fas fa-user"></i>
+                        <h3>Kant</h3>
+                    </div>
+                    <p>1724-1804</p>
+                    <p>Kategorik imperatif</p>
+                    <p>Eleştirel felsefe</p>
+                </div>
+
+                <div class="philosopher-card">
+                    <div class="philosopher-header">
+                        <i class="fas fa-user"></i>
+                        <h3>Nietzsche</h3>
+                    </div>
+                    <p>1844-1900</p>
+                    <p>"Tanrı öldü"</p>
+                    <p>Üstinsan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="quiz-section">
+        <div class="container">
+            <h2 class="section-title">Felsefe Quiz</h2>
+            <div id="quizContainer" class="quiz-container">
+                <div class="quiz-start">
+                    <h3>Felsefe Bilginizi Test Edin</h3>
+                    <p>5 soruluk quiz ile felsefe bilginizi ölçün</p>
+                    <button class="btn btn-primary" onclick="startQuiz()">Başla</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İletişim Section -->
+    <section id="iletisim" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">İletişim</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@felsefeportal.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+90 555 123 45 67</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>İstanbul, Türkiye</span>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Adınız Soyadınız" required>
+                    <input type="email" placeholder="E-posta Adresiniz" required>
+                    <textarea placeholder="Mesajınız" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Gönder</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Felsefe Portalı</h3>
+                        <p>Modern felsefe eğitimi için kaynak platformu</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Proje Bilgileri</h4>
+                    <ul>
+                            <li><strong>Ad Soyad:</strong> Abdulkadir Taşkıran</li>
+                            <li><strong>Sınıf:</strong> 11-A Bilişim</li>
+                            <li><strong>Numara:</strong> 10</li>
+                            <li><strong>Öğretmen:</strong> Beyza Sarıbaş</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                        <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="#anasayfa">Ana Sayfa</a></li>
+                            <li><a href="#sinif9">9. Sınıf</a></li>
+                            <li><a href="#sinif10">10. Sınıf</a></li>
+                            <li><a href="#sinif11">11. Sınıf</a></li>
+                            <li><a href="#sinif12">12. Sınıf</a></li>
+                        <li><a href="#filozoflar">Filozoflar</a></li>
+                        <li><a href="#quiz">Quiz</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                    <p>&copy; 2024 Felsefe Portalı. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Başlık</h2>
+            <p id="modalBody">İçerik</p>
+        </div>
+    </div>
+
+    <script src="script_clean.js"></script>
+</body>
+</html>

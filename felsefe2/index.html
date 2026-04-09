@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Felsefe Portalı - 9, 10, 11 ve 12. sınıf felsefe dersi için kapsamlı eğitim platformu. Filozoflar, konular, quiz ve interaktif içerikler.">
+    <meta name="keywords" content="felsefe, 9. sınıf, 10. sınıf, 11. sınıf, 12. sınıf, filozoflar, sokrates, platon, aristoteles, descartes, kant, nietzsche, eğitim, quiz">
+    <meta name="author" content="Abdulkadir Taşkıran">
+    <meta property="og:title" content="Felsefe Portalı - 9, 10, 11 ve 12. Sınıf">
+    <meta property="og:description" content="Modern felsefe eğitimi için kapsamlı kaynak platformu">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="tr">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Felsefe Portalı">
+    <meta name="application-name" content="Felsefe Portalı">
+    <meta name="msapplication-TileColor" content="#667eea">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <title>Felsefe Portalı - 9, 10, 11 ve 12. Sınıf | Profesyonel Eğitim Platformu</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧠</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧠</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body itemscope itemtype="https://schema.org/EducationalOrganization" role="main">
+    <!-- Video Background -->
+    <div class="video-background" id="videoBackground">
+        <video autoplay muted loop id="bgVideo">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- Sound Effects -->
+    <div class="sound-controls">
+        <button id="soundToggle" class="sound-btn" aria-label="Sesi aç/kapat">
+            <i class="fas fa-volume-up"></i>
+        </button>
+        <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="50">
+    </div>
+
+    <!-- 3D Particles -->
+    <canvas id="particles3D" class="particles-3d"></canvas>
+
+    <!-- Performance Optimizer -->
+    <script>
+        // Performance monitoring
+        window.addEventListener('load', () => {
+            const perfData = performance.getEntriesByType('navigation')[0];
+            console.log('Page load time:', perfData.loadEventEnd - perfData.loadEventStart, 'ms');
+        });
+        
+        // Error handling
+        window.addEventListener('error', (e) => {
+            console.error('Global error:', e.error);
+            // Send to error logging service
+        });
+        
+        // Service Worker registration
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js').catch(console.error);
+        }
+    </script>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Filozoflar, konular veya derslerde ara...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+        <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Tema değiştir">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-brain"></i>
+                <span>Felsefe Portalı</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#anasayfa" class="nav-link">Ana Sayfa</a></li>
+                <li><a href="#sinif9" class="nav-link">9. Sınıf</a></li>
+                <li><a href="#sinif10" class="nav-link">10. Sınıf</a></li>
+                <li><a href="#sinif11" class="nav-link">11. Sınıf</a></li>
+                <li><a href="#sinif12" class="nav-link">12. Sınıf</a></li>
+                <li><a href="#filozoflar" class="nav-link">Filozoflar</a></li>
+                <li><a href="#zaman-cizelgesi" class="nav-link">Zaman Çizelgesi</a></li>
+                <li><a href="#quiz" class="nav-link">Quiz</a></li>
+                <li><a href="#kaynaklar" class="nav-link">Kaynaklar</a></li>
+                <li><a href="#iletisim" class="nav-link">İletişim</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="anasayfa" class="hero">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-bg-gradient"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-line">Felsefe</span>
+                    <span class="title-line highlight">Portalı</span>
+                </h1>
+                <p class="hero-subtitle">9, 10, 11 ve 12. Sınıf Müfredatına Uygun Kapsamlı Felsefe Kaynakları</p>
+                <div class="hero-description">
+                    <p>Antik Yunan'dan modern felsefeye, Sokrates'ten Nietzsche'ye uzanan bilgelik yolculuğunda size rehberlik ediyoruz.</p>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#sinif9" class="btn btn-primary">
+                        <span>9. Sınıf</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#sinif10" class="btn btn-secondary">
+                        <span>10. Sınıf</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#sinif11" class="btn btn-secondary">
+                        <span>11. Sınıf</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#sinif12" class="btn btn-secondary">
+                        <span>12. Sınıf</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#filozoflar" class="btn btn-outline">
+                        <span>Keşfet</span>
+                        <i class="fas fa-compass"></i>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">4</span>
+                        <span class="stat-label">Sınıf</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Filozof</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">20+</span>
+                        <span class="stat-label">Konu</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">30</span>
+                        <span class="stat-label">Özellik</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Keşfetmeye Başla</span>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Neden Felsefe Portalı?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Müfredat Uygunluğu</h3>
+                    <p>Milli Eğitim Bakanlığı müfredatına tam uygun içerikler</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Uzman Öğretmenler</h3>
+                    <p>Deneyimli felsefe öğretmenleri tarafından hazırlanan materyaller</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-laptop"></i>
+                    <h3>İnteraktif İçerik</h3>
+                    <p>Görsel materyaller ve interaktif dersler</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Sertifika</h3>
+                    <p>Tamamlanan konular için dijital sertifikalar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Sınıf Section -->
+    <section id="sinif10" class="class-section">
+        <div class="container">
+            <h2 class="section-title">10. Sınıf Felsefe Konuları</h2>
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Felsefeye Giriş</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Felsefenin Tanımı ve Konusu</li>
+                        <li>Felsefenin Bilimlerle İlişkisi</li>
+                        <li>Felsefe Dalları</li>
+                        <li>Felsefenin Temel Soruları</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Felsefeye Giriş')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-search"></i>
+                        <h3>Bilgi Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Bilgi Kavramı</li>
+                        <li>Bilginin Kaynakları</li>
+                        <li>Doğruluk ve Kesinlik</li>
+                        <li>Şüphecilik</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Bilgi Felsefesi')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-user"></i>
+                        <h3>Varlık Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Varlık Kavramı</li>
+                        <li>Maddi ve Manevi Varlıklar</li>
+                        <li>Madde ve Form</li>
+                        <li>Nedensellik İlkeleri</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Varlık Felsefesi')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-comments"></i>
+                        <h3>Mantık</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Mantığın Tanımı ve Önemi</li>
+                        <li>Kavramlar ve Yargılar</li>
+                        <li>Kıyaslar</li>
+                        <li>Doğru ve Yanlış Akıl Yürütme</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Mantık')">Detayları Gör</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. Sınıf Section -->
+    <section id="sinif11" class="class-section">
+        <div class="container">
+            <h2 class="section-title">11. Sınıf Felsefe Konuları</h2>
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-heart"></i>
+                        <h3>Ahlak Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Ahlak ve Etik Kavramları</li>
+                        <li>İyi ve Kötü</li>
+                        <li>Ahlaki Sorumluluk</li>
+                        <li>Virtü Etikleri</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Ahlak Felsefesi')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Siyaset Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Devlet ve Egemenlik</li>
+                        <li>Adalet ve Hukuk</li>
+                        <li>Demokrasi</li>
+                        <li>Hak ve Özgürlükler</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Siyaset Felsefesi')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-palette"></i>
+                        <h3>Estetik</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Sanat ve Güzellik</li>
+                        <li>Estetik Yargı</li>
+                        <li>Sanat Türleri</li>
+                        <li>Sanat ve Toplum</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Estetik')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-pray"></i>
+                        <h3>Din Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Din ve Felsefe İlişkisi</li>
+                        <li>Tanrı Kanıtları</li>
+                        <li>İnanç ve Akıl</li>
+                        <li>Dini Deneyim</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Din Felsefesi')">Detayları Gör</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Sınıf Section -->
+    <section id="sinif9" class="class-section">
+        <div class="container">
+            <h2 class="section-title">9. Sınıf Felsefe Konuları</h2>
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-question-circle"></i>
+                        <h3>Felsefeye Giriş</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Felsefenin Tanımı</li>
+                        <li>Felsefenin Konusu</li>
+                        <li>Felsefenin Amacı</li>
+                        <li>Felsefenin Önemi</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Felsefeye Giriş')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-search-plus"></i>
+                        <h3>Bilgi ve Doğruluk</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Bilgi Kavramı</li>
+                        <li>Doğruluk Kriterleri</li>
+                        <li>İnanç ve Bilgi</li>
+                        <li>Şüphecilik</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Bilgi ve Doğruluk')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-users"></i>
+                        <h3>İnsan ve Toplum</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>İnsan Doğası</li>
+                        <li>Birey ve Toplum</li>
+                        <li>Kültür ve Medeniyet</li>
+                        <li>Toplumsal Değerler</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('İnsan ve Toplum')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Ahlak ve Değerler</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Ahlak Kavramı</li>
+                        <li>Değerler Hiyerarşisi</li>
+                        <li>İyi ve Kötü</li>
+                        <li>Ahlaki Kararlar</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Ahlak ve Değerler')">Detayları Gör</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Sınıf Section -->
+    <section id="sinif12" class="class-section">
+        <div class="container">
+            <h2 class="section-title">12. Sınıf Felsefe Konuları</h2>
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>Felsefe Tarihi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Felsefenin Doğuşu</li>
+                        <li>Antik Dönem Felsefesi</li>
+                        <li>Orta Çağ Felsefesi</li>
+                        <li>Modern ve Çağdaş Felsefe</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Felsefe Tarihi')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-globe"></i>
+                        <h3>Bilim Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Bilimin Doğası</li>
+                        <li>Bilimsel Yöntem</li>
+                        <li>Bilim Felsefesi Problemleri</li>
+                        <li>Teknoloji ve Etik</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Bilim Felsefesi')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-comments"></i>
+                        <h3>Dil Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Dilin Doğası</li>
+                        <li>Anlam ve Gösterim</li>
+                        <li>Dil ve Düşünce</li>
+                        <li>İletişim Felsefesi</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Dil Felsefesi')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-palette"></i>
+                        <h3>Estetik ve Sanat Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Güzellik Kavramı</li>
+                        <li>Sanatın Doğası</li>
+                        <li>Estetik Yargı</li>
+                        <li>Sanat ve Toplum</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Estetik ve Sanat')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-eye"></i>
+                        <h3>Algı Felsefesi</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Algı Teorileri</li>
+                        <li>Mahiyet ve Görünüm</li>
+                        <li>Bilinç ve Algı</li>
+                        <li>Gerçeklik Algısı</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Algı Felsefesi')">Detayları Gör</button>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <i class="fas fa-atom"></i>
+                        <h3>Felsefede Bilim</h3>
+                    </div>
+                    <ul class="topic-list">
+                        <li>Felsefe ve Bilim İlişkisi</li>
+                        <li>Bilimsel Devrimler</li>
+                        <li>Post-modern Bilim</li>
+                        <li>Bilim Etikleri</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showTopicModal('Felsefede Bilim')">Detayları Gör</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="kaynaklar" class="resources">
+        <div class="container">
+            <h2 class="section-title">Kaynaklar</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Ders Kitapları</h3>
+                    <p>Milli Eğitim Bakanlığı ders kitapları ve ek materyaller</p>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-video"></i>
+                    <h3>Video Dersler</h3>
+                    <p>Uzman öğretmenler tarafından hazırlanan video dersler</p>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Çalışma Notları</h3>
+                    <p>Özet çalışma notları ve konu tekrarları</p>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Testler</h3>
+                    <p>Konu tarama testleri ve deneme sınavları</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Tracking Section -->
+    <section id="progress" class="progress-section">
+        <div class="container">
+            <h2 class="section-title">İlerleme Takibi</h2>
+            <div id="progressContainer" class="progress-container">
+                <!-- Progress content will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Contact Section -->
+    <section id="iletisim" class="contact">
+        <div class="container">
+            <h2 class="section-title">İletişim</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@elsefeportal.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+90 555 123 45 67</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>İstanbul, Türkiye</span>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Adınız Soyadınız" required>
+                    <input type="email" placeholder="E-posta Adresiniz" required>
+                    <textarea placeholder="Mesajınız" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Gönder</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophers Section -->
+    <section id="filozoflar" class="philosophers">
+        <div class="container">
+            <h2 class="section-title">Ünlü Filozoflar</h2>
+            <div class="philosophers-grid">
+                <div class="philosopher-card">
+                    <div class="philosopher-image">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="philosopher-info">
+                        <h3>Sokrates</h3>
+                        <p class="philosopher-years">M.Ö 470-399</p>
+                        <p class="philosopher-quote">"Bilmediğimi biliyorum"</p>
+                        <div class="philosopher-details">
+                            <p><strong>Okul:</strong> Antik Yunan Felsefesi</p>
+                            <p><strong>Ana Fikir:</strong> Sorgulayıcı yöntem, ahlak</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="philosopher-card">
+                    <div class="philosopher-image">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="philosopher-info">
+                        <h3>Platon</h3>
+                        <p class="philosopher-years">M.Ö 427-347</p>
+                        <p class="philosopher-quote">"Devlet adaletin büyüğüdür"</p>
+                        <div class="philosopher-details">
+                            <p><strong>Okul:</strong> Platonizm</p>
+                            <p><strong>Ana Fikir:</strong> İdealar teorisi, ideal devlet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="philosopher-card">
+                    <div class="philosopher-image">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="philosopher-info">
+                        <h3>Aristoteles</h3>
+                        <p class="philosopher-years">M.Ö 384-322</p>
+                        <p class="philosopher-quote">"İnsan sosyal bir hayvandır"</p>
+                        <div class="philosopher-details">
+                            <p><strong>Okul:</strong> Peripatetik Okul</p>
+                            <p><strong>Ana Fikir:</strong> Mantık, etik, metafizik</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="philosopher-card">
+                    <div class="philosopher-image">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="philosopher-info">
+                        <h3>Descartes</h3>
+                        <p class="philosopher-years">1596-1650</p>
+                        <p class="philosopher-quote">"Düşünüyorum, öyleyse varım"</p>
+                        <div class="philosopher-details">
+                            <p><strong>Okul:</strong> Rasyonalizm</p>
+                            <p><strong>Ana Fikir:</strong> Şüphecilik, akılcılık</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="philosopher-card">
+                    <div class="philosopher-image">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="philosopher-info">
+                        <h3>Kant</h3>
+                        <p class="philosopher-years">1724-1804</p>
+                        <p class="philosopher-quote">"Cesaret, bilgeliğin başlangıcıdır"</p>
+                        <div class="philosopher-details">
+                            <p><strong>Okul:</strong> Alman İdealizmi</p>
+                            <p><strong>Ana Fikir:</strong> Kategorik imperatif, ahlak</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="philosopher-card">
+                    <div class="philosopher-image">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <div class="philosopher-info">
+                        <h3>Nietzsche</h3>
+                        <p class="philosopher-years">1844-1900</p>
+                        <p class="philosopher-quote">"Tanrı öldü"</p>
+                        <div class="philosopher-details">
+                            <p><strong>Okul:</strong> Eksistansiyalizm</p>
+                            <p><strong>Ana Fikir:</strong> Übermensch, güç istenci</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Timeline Section -->
+    <section id="zaman-cizelgesi" class="timeline">
+        <div class="container">
+            <h2 class="section-title">Felsefe Tarihi Zaman Çizelgesi</h2>
+            <div class="timeline-controls">
+                <button class="timeline-btn" id="playTimeline"><i class="fas fa-play"></i> Oynat</button>
+                <button class="timeline-btn" id="pauseTimeline" style="display: none;"><i class="fas fa-pause"></i> Duraklat</button>
+                <div class="timeline-zoom">
+                    <button class="zoom-btn" onclick="zoomTimeline('in')"><i class="fas fa-search-plus"></i></button>
+                    <button class="zoom-btn" onclick="zoomTimeline('out')"><i class="fas fa-search-minus"></i></button>
+                </div>
+            </div>
+            <div class="timeline-container" id="timelineContainer">
+                <div class="timeline-line"></div>
+                <div class="timeline-item" data-year="-600">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Antik Yunan Dönemi</h3>
+                        <p>M.Ö 600-200</p>
+                        <p>Sokrates, Platon, Aristoteles</p>
+                        <button class="timeline-detail-btn" onclick="showTimelineDetail('ancient-greek')">Detaylar</button>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="-300">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Helenistik Dönem</h3>
+                        <p>M.Ö 300-MS 200</p>
+                        <p>Stoacılık, Epikürcülük</p>
+                        <button class="timeline-detail-btn" onclick="showTimelineDetail('hellenistic')">Detaylar</button>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="400">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Orta Çağ</h3>
+                        <p>MS 400-1400</p>
+                        <p>Augustinus, Thomas Aquinas</p>
+                        <button class="timeline-detail-btn" onclick="showTimelineDetail('medieval')">Detaylar</button>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="1600">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Aydınlama Çağı</h3>
+                        <p>1600-1800</p>
+                        <p>Descartes, Locke, Kant</p>
+                        <button class="timeline-detail-btn" onclick="showTimelineDetail('enlightenment')">Detaylar</button>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="1800">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Modern Dönem</h3>
+                        <p>1800-1900</p>
+                        <p>Hegel, Nietzsche, Marx</p>
+                        <button class="timeline-detail-btn" onclick="showTimelineDetail('modern')">Detaylar</button>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="1900">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Çağdaş Dönem</h3>
+                        <p>1900-Günümüz</p>
+                        <p>Sartre, Foucault, Derrida</p>
+                        <button class="timeline-detail-btn" onclick="showTimelineDetail('contemporary')">Detaylar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Quiz Section -->
+    <section id="quiz" class="quiz-section">
+        <div class="container">
+            <h2 class="section-title">Felsefe Quiz</h2>
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h3>Felsefe Bilginizi Test Edin!</h3>
+                    <p>10 soruluk quiz ile felsefe bilginizi ölçün</p>
+                    <div class="quiz-levels">
+                        <button class="level-btn active" data-level="easy">Kolay</button>
+                        <button class="level-btn" data-level="medium">Orta</button>
+                        <button class="level-btn" data-level="hard">Zor</button>
+                    </div>
+                </div>
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quizProgress"></div>
+                    </div>
+                    <span class="progress-text">Soru <span id="currentQuestion">1</span> / <span id="totalQuestions">10</span></span>
+                </div>
+                <div class="quiz-content" id="quizContent">
+                    <!-- Questions will be dynamically loaded -->
+                </div>
+                <div class="quiz-footer">
+                    <button class="btn btn-primary" id="nextQuestion" onclick="nextQuestion()">Sonraki Soru</button>
+                    <button class="btn btn-secondary" id="prevQuestion" onclick="prevQuestion()" style="display: none;">Önceki Soru</button>
+                    <button class="btn btn-success" id="finishQuiz" onclick="finishQuiz()" style="display: none;">Quiz'i Bitir</button>
+                </div>
+                <div class="quiz-result" id="quizResult"></div>
+                <div class="leaderboard" id="leaderboard" style="display: none;">
+                    <h3>🏆 Skor Tablosu</h3>
+                    <div class="leaderboard-list" id="leaderboardList"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h3>Felsefe Asistanı</h3>
+            <button id="chatToggle" class="chat-toggle-btn">
+                <i class="fas fa-comments"></i>
+            </button>
+        </div>
+        <div class="chatbot-body" id="chatbotBody">
+            <div class="chat-messages" id="chatMessages">
+                <div class="bot-message">
+                    <p>Merhaba! Ben Felsefe Asistanı'yım. Size felsefe hakkında nasıl yardımcı olabilirim?</p>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Sorunuzu yazın..." />
+                <button id="chatSend" class="chat-send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Felsefe Portalı</h3>
+                    <p>Modern felsefe eğitimi için kapsamlı kaynak platformu</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Proje Bilgileri</h4>
+                    <ul>
+                        <li><strong>Ad Soyad:</strong> Abdulkadir Taşkıran</li>
+                        <li><strong>Sınıf:</strong> 11-A Bilişim</li>
+                        <li><strong>Numara:</strong> 10</li>
+                        <li><strong>Öğretmen:</strong> Beyza Sarıbaş</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="#anasayfa">Ana Sayfa</a></li>
+                        <li><a href="#sinif9">9. Sınıf</a></li>
+                        <li><a href="#sinif10">10. Sınıf</a></li>
+                        <li><a href="#sinif11">11. Sınıf</a></li>
+                        <li><a href="#sinif12">12. Sınıf</a></li>
+                        <li><a href="#filozoflar">Filozoflar</a></li>
+                        <li><a href="#zaman-cizelgesi">Zaman Çizelgesi</a></li>
+                        <li><a href="#quiz">Quiz</a></li>
+                        <li><a href="#kaynaklar">Kaynaklar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Sosyal Medya</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Felsefe Portalı. Tüm hakları saklıdır. | Proje Ödevi</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bookmark System -->
+    <div class="bookmark-system" id="bookmarkSystem">
+        <button class="bookmark-toggle" id="bookmarkToggle">
+            <i class="fas fa-bookmark"></i>
+            <span class="bookmark-count">0</span>
+        </button>
+        <div class="bookmark-panel" id="bookmarkPanel">
+            <h4>Favorilerim</h4>
+            <div class="bookmark-list" id="bookmarkList">
+                <p class="no-bookmarks">Henüz favori eklenmedi</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Sharing -->
+    <div class="social-share" id="socialShare">
+        <button class="share-btn" onclick="shareToSocial('facebook')">
+            <i class="fab fa-facebook"></i>
+        </button>
+        <button class="share-btn" onclick="shareToSocial('twitter')">
+            <i class="fab fa-twitter"></i>
+        </button>
+        <button class="share-btn" onclick="shareToSocial('linkedin')">
+            <i class="fab fa-linkedin"></i>
+        </button>
+        <button class="share-btn" onclick="exportToPDF()">
+            <i class="fas fa-file-pdf"></i>
+        </button>
+    </div>
+
+    <!-- Achievement Notification -->
+    <div id="achievementNotification" class="achievement-notification">
+        <div class="achievement-content">
+            <i class="fas fa-trophy"></i>
+            <h4>Başarı Kazanıldı!</h4>
+            <p id="achievementText">İlk quiz'i tamamladınız!</p>
+        </div>
+    </div>
+
+    <!-- Progress Tracker -->
+    <div class="progress-tracker">
+        <div class="progress-header">
+            <h3>İlerleme Takibi</h3>
+            <button class="progress-toggle" id="progressToggle">
+                <i class="fas fa-chart-line"></i>
+            </button>
+        </div>
+        <div class="progress-content" id="progressContent">
+            <div class="progress-stats">
+                <div class="stat">
+                    <span class="stat-label">Tamamlanan Konular</span>
+                    <div class="stat-bar">
+                        <div class="stat-fill" id="topicsProgress" style="width: 0%"></div>
+                    </div>
+                    <span class="stat-value">0/8</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Quiz Skoru</span>
+                    <div class="stat-bar">
+                        <div class="stat-fill" id="quizProgressTracker" style="width: 0%"></div>
+                    </div>
+                    <span class="stat-value">0%</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Başarılar</span>
+                    <div class="achievements-grid">
+                        <div class="achievement-badge" data-achievement="first-quiz">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="achievement-badge" data-achievement="perfect-score">
+                    <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="achievement-badge" data-achievement="explorer">
+                            <i class="fas fa-compass"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="topicModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Konu Detayları</h2>
+            <div id="modalBody">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
